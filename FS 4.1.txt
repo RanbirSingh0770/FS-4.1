@@ -1,0 +1,63 @@
+const readline = require("readline");
+
+let employees = []; // ARRAY (in-memory DB)
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+function menu(){
+    console.log("\n===== EMPLOYEE MANAGEMENT =====");
+    console.log("1) Add Employee");
+    console.log("2) View Employees");
+    console.log("3) Search Employee by ID");
+    console.log("4) Remove Employee by ID");
+    console.log("5) Exit");
+    rl.question("Choose option: ", handleMenu);
+}
+
+function handleMenu(opt){
+    switch(opt){
+        case "1": addEmployee(); break;
+        case "2": viewEmployees(); break;
+        case "3": searchEmployee(); break;
+        case "4": removeEmployee(); break;
+        case "5": rl.close(); break;
+        default: console.log("Invalid Option"); menu();
+    }
+}
+
+function addEmployee(){
+    rl.question("Enter ID: ", id=>{
+    rl.question("Enter Name: ", name=>{
+    rl.question("Enter Salary: ", salary=>{
+        employees.push({id, name, salary});
+        console.log("Employee Added!");
+        menu();
+    })})})
+}
+
+function viewEmployees(){
+    console.log("\nAll Employees:");
+    employees.forEach(e=>console.log(`${e.id}  ${e.name}  ${e.salary}`));
+    menu();
+}
+
+function searchEmployee(){
+    rl.question("Enter ID to search: ", id=>{
+        let emp = employees.find(e=>e.id===id);
+        console.log(emp ? `Found: ${emp.id} ${emp.name} ${emp.salary}` : "Not Found");
+        menu();
+    });
+}
+
+function removeEmployee(){
+    rl.question("Enter ID to remove: ", id=>{
+        employees = employees.filter(e=>e.id!==id);
+        console.log("Removed (if existed)");
+        menu();
+    });
+}
+
+menu();
